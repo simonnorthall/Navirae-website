@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Navirae is developing an AI-powered life-navigation app to support rehabilitation, reintegration, and practical life improvement for people facing marginalization.">
+  <title>Navirae — A clearer way forward</title>
+  <style>
+    :root {
+      --ink: #24352f;
+      --muted: #65746c;
+      --paper: #f7f6f0;
+      --white: #fffefa;
+      --sage: #dce5d9;
+      --sage-dark: #718779;
+      --line: #e4e5dc;
+      --accent: #a66f4e;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    .brand { font-family: var(--serif); font-size: 27px; letter-spacing: .04em; text-decoration: none; }
+    nav { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 48px; padding: 54px 0 84px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 700; color: var(--sage-dark); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+    h1 { font-size: clamp(48px, 6.5vw, 76px); letter-spacing: -.035em; margin: 18px 0 24px; max-width: 650px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 570px; }
+    .actions { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
+    .button { display: inline-block; padding: 13px 22px; border-radius: 3px; background: var(--ink); color: white; text-decoration: none; font-size: 13px; letter-spacing: .03em; }
+    .text-link { font-size: 13px; text-decoration: none; border-bottom: 1px solid #aab5aa; padding-bottom: 3px; }
+    .landscape { min-height: 430px; border-radius: 48% 48% 4px 4px; overflow: hidden; position: relative; background: linear-gradient(180deg, #e9eee6 0%, #d8e2d5 58%, #b9c9b8 100%); }
+    .sun { position: absolute; width: 112px; height: 112px; border-radius: 50%; background: #f5ead0; top: 62px; right: 18%; opacity: .9; }
+    .hill { position: absolute; left: -12%; width: 125%; height: 48%; border-radius: 50% 50% 0 0; }
+    .hill.one { bottom: 0; background: #8da493; transform: rotate(-7deg); }
+    .hill.two { bottom: -14%; left: 22%; background: #6e8879; transform: rotate(8deg); }
+    .path { position: absolute; width: 34%; height: 55%; bottom: -4%; left: 39%; background: #e7dfca; clip-path: polygon(43% 0, 58% 0, 100% 100%, 0 100%); opacity: .95; }
+    .landscape-note { position: absolute; bottom: 26px; left: 28px; color: #fff; font-family: var(--serif); font-size: 19px; max-width: 210px; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    h2 { font-size: clamp(36px, 4vw, 51px); margin: 12px 0 20px; }
+    .lead { font-family: var(--serif); font-size: 25px; line-height: 1.45; color: #42564b; margin: 0 0 18px; }
+    .body-copy { color: var(--muted); max-width: 690px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+    .card { background: var(--white); border: 1px solid var(--line); padding: 28px; min-height: 225px; }
+    .number { font-family: var(--serif); color: var(--accent); font-size: 18px; }
+    .card h3 { font-size: 25px; margin: 17px 0 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .domains { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; margin-top: 35px; }
+    .domain { border-bottom: 1px solid var(--line); padding: 13px 0; display: flex; gap: 14px; align-items: baseline; }
+    .domain span { color: var(--sage-dark); font-size: 12px; }
+    .domain strong { font-weight: 500; }
+    .statement { background: #e8ede5; border: 0; }
+    .statement .wrap { text-align: center; max-width: 850px; }
+    .statement blockquote { margin: 0; font-family: var(--serif); font-size: clamp(34px, 5vw, 55px); line-height: 1.2; color: #40564a; }
+    .statement p { color: var(--muted); margin: 22px auto 0; max-width: 610px; }
+    .vision { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .farm-art { min-height: 310px; background: linear-gradient(160deg, #e8ecdf, #c8d5c5); position: relative; overflow: hidden; }
+    .farm-art:before, .farm-art:after { content: ""; position: absolute; width: 120%; height: 55%; left: -10%; border-radius: 50%; }
+    .farm-art:before { bottom: -10%; background: #879d88; transform: rotate(-8deg); }
+    .farm-art:after { bottom: -27%; background: #607b68; transform: rotate(7deg); }
+    .farm-sun { position: absolute; top: 38px; left: 45%; width: 68px; height: 68px; border-radius: 50%; background: #f3e5c7; }
+    .closing { text-align: center; }
+    .closing h2 { max-width: 700px; margin: 12px auto 18px; }
+    .closing p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+    footer { padding: 30px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 600px); }
+      header { align-items: flex-start; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: flex-end; font-size: 11px; }
+      .brand { font-size: 23px; }
+      .hero, .intro, .vision { grid-template-columns: 1fr; gap: 34px; }
+      .hero { padding: 42px 0 65px; }
+      .landscape { min-height: 310px; }
+      section { padding: 65px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .domains { grid-template-columns: 1fr; gap: 0; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Navirae home">navirae</a>
+      <nav aria-label="Main navigation">
+        <a href="#purpose">Our purpose</a>
+        <a href="#approach">Approach</a>
+        <a href="#vision">Long-term vision</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Life navigation for a new beginning</div>
+          <h1>A clearer way forward.</h1>
+          <p>Navirae is developing an AI-powered life-navigation app to help people facing marginalization and major life transitions find direction, rebuild stability, and move toward a better future.</p>
+          <div class="actions">
+            <a class="button" href="#purpose">Discover Navirae</a>
+            <a class="text-link" href="#approach">How it works</a>
+          </div>
+        </div>
+        <div class="landscape" role="img" aria-label="An abstract landscape with a path leading toward the horizon">
+          <div class="sun"></div><div class="hill one"></div><div class="hill two"></div><div class="path"></div>
+          <div class="landscape-note">A new direction begins with understanding where you are.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <section id="purpose">
+    <div class="wrap intro">
+      <div>
+        <div class="eyebrow">Why Navirae exists</div>
+        <h2>Support that sees the whole person.</h2>
+      </div>
+      <div>
+        <p class="lead">A difficult chapter does not define a person's potential—or determine what comes next.</p>
+        <p class="body-copy">People navigating homelessness, incarceration and reentry, poverty, or other forms of marginalization often face a maze of disconnected services, urgent decisions, and practical barriers. Information may exist, but knowing what applies, what matters first, and how to take the next step can be overwhelming.</p>
+        <p class="body-copy">Navirae aims to make thoughtful, individualized guidance more accessible. It is being designed to help people understand their circumstances, identify priorities, recognize available resources, and build a practical path toward greater stability and independence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="eyebrow">A practical, personal approach</div>
+      <h2>From understanding to forward movement.</h2>
+      <p class="body-copy">Rather than offering generic advice, Navirae is being developed around a person's actual situation. It begins by listening, then helps organize the pieces into a clearer picture and manageable next steps.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="number">01 / Understand</div>
+          <h3>Start with the person.</h3>
+          <p>Learn about a person's circumstances, needs, strengths, responsibilities, goals, and immediate concerns before suggesting a direction.</p>
+        </article>
+        <article class="card">
+          <div class="number">02 / Find direction</div>
+          <h3>Make the situation clearer.</h3>
+          <p>Organize priorities, identify barriers and resources, and consider how today's choices may shape tomorrow's opportunities.</p>
+        </article>
+        <article class="card">
+          <div class="number">03 / Move forward</div>
+          <h3>Turn insight into action.</h3>
+          <p>Support practical planning, life improvement, personal development, and steady progress—one realistic step at a time.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top:72px">The areas of life that shape a fresh start.</h2>
+      <p class="body-copy">Rehabilitation and reintegration are not one-dimensional. Navirae's approach is intended to help people consider the interconnected parts of everyday life, including:</p>
+      <div class="domains">
+        <div class="domain"><span>01</span><strong>Housing and stability</strong></div>
+        <div class="domain"><span>02</span><strong>Employment and education</strong></div>
+        <div class="domain"><span>03</span><strong>Health and nutrition</strong></div>
+        <div class="domain"><span>04</span><strong>Hygiene, appearance, and daily living</strong></div>
+        <div class="domain"><span>05</span><strong>Finances and essential resources</strong></div>
+        <div class="domain"><span>06</span><strong>Legal matters and reentry</strong></div>
+        <div class="domain"><span>07</span><strong>Relationships and community</strong></div>
+        <div class="domain"><span>08</span><strong>Transportation and documentation</strong></div>
+        <div class="domain"><span>09</span><strong>Wellbeing and personal growth</strong></div>
+        <div class="domain"><span>10</span><strong>Goals, purpose, and future direction</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <blockquote>“Meet people where they are, without leaving them there.”</blockquote>
+      <p>Guidance should begin with a person's reality while keeping sight of their capacity to grow beyond it.</p>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="wrap vision">
+      <div class="farm-art" role="img" aria-label="An abstract illustration of a sun rising over green hills"></div>
+      <div>
+        <div class="eyebrow">The longer horizon</div>
+        <h2>Rehabilitation as a lived experience.</h2>
+        <p class="body-copy">The app is the starting point: a scalable way to make individualized navigation and practical support available to many more people.</p>
+        <p class="body-copy">Over time, Navirae's broader vision may include partnerships and voluntary, supportive rehabilitation communities—potentially including a working farm—where people can reconnect with nature, develop skills, contribute meaningfully, and build confidence and independence.</p>
+        <p class="body-copy">These physical spaces are a long-term expression of the same belief behind the app: people deserve more than a temporary solution. They deserve the opportunity, support, and dignity to build a life they can move forward in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap closing">
+      <div class="eyebrow">A work in progress, with a clear purpose</div>
+      <h2>Every person deserves a path toward a better future.</h2>
+      <p>Navirae is an early-stage initiative focused on developing accessible guidance for rehabilitation, reintegration, and life improvement. The app is intended to complement—not replace—qualified professionals, emergency services, and the community organizations already doing essential work.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <div class="brand" style="font-size:20px">navirae</div>
+      <div>Life navigation. Rehabilitation. A clearer way forward.</div>
+      <div>© 2026 Navirae</div>
+    </footer>
+  </div>
+</body>
+</html>
